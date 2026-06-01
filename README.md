@@ -1,94 +1,115 @@
-# 🛰️ Semantic Segmentation of Urban Areas in Satellite Imagery
+# Satellite Image Segmentation for Urban Area Detection
 
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-ff4b4b.svg)](https://streamlit.io/)
+Deep learning project focused on semantic segmentation of urban areas and buildings in satellite imagery using a hybrid architecture that combines the strengths of U-Net and DeepLabV3+.
 
-## 🎓 Дипломдық жоба: Гибридті нейрондық желі негізінде спутниктік суреттердегі ғимараттарды пиксельдік сегментациялау
+## Project Objective
 
----
+The goal of this project is to develop a hybrid neural network architecture that combines the symmetric encoder-decoder structure of U-Net with the multi-scale contextual understanding provided by DeepLabV3+ Atrous Spatial Pyramid Pooling (ASPP).
 
+The proposed approach aims to improve segmentation accuracy in complex urban environments, including buildings with varying shapes, sizes, and shadow conditions.
 
-### 📝 1. Жобаның мақсаты (Project Objective)
-Бұл жобаның басты мақсаты — **U-Net** архитектурасының симметриялық құрылымын және **DeepLabV3+** моделінің көп масштабты контекстті қамту мүмкіндігін (ASPP) біріктіретін **гибридті нейрондық желіні** әзірлеу. Бұл гибридті тәсіл қалалық ортадағы күрделі нысандарды (түрлі пішінді ғимараттар, көлеңкелер астындағы нысандар) тану дәлдігін арттыруға бағытталған.
+## Dataset
 
----
+**Massachusetts Buildings Dataset**
 
-### 📊 2. Деректер жиынтығы (Dataset)
-* **Атауы:** [Massachusetts Buildings Dataset](https://www.kaggle.com/datasets/balraj98/massachusetts-buildings-dataset)
-* **Деректерді өңдеу:**
-    * Түпнұсқа суреттер $1500 \times 1500$ px өлшемінен **$256 \times 256$ px** патчтарға кесіледі.
-    * Бұл өлшем модельге кішігірім детальдарды дәлірек үйренуге және GPU ресурстарын тиімді пайдалануға мүмкіндік береді.
-    * **Data Augmentation:** Rotation, Flip, ColorJitter және RandomResizedCrop.
+Source:
+https://www.kaggle.com/datasets/balraj98/massachusetts-buildings-dataset
 
----
+### Data Processing
 
-### 🏗️ 3. Гибридті архитектура (Proposed Hybrid Model)
-Жобада **"Hybrid U-Net with ASPP bottleneck"** моделі құрастырылады:
-1. **Encoder:** ResNet-34 (Pretrained) — иерархиялық белгілерді бөліп алу үшін.
-2. **Bottleneck (ASPP):** DeepLabV3+ моделінің Atrous Spatial Pyramid Pooling модулі — көп масштабты контекстті қамту үшін.
-3. **Decoder:** U-Net типті дешифратор — кеңістіктік ақпаратты сақтау үшін.
+* Original images (1500×1500 px) were divided into 256×256 patches.
+* Data augmentation techniques were applied:
 
----
+  * Rotation
+  * Horizontal/Vertical Flip
+  * Color Jitter
+  * Random Resized Crop
 
-### ⚙️ 4. Технологиялық стек (Tech Stack)
-* **Framework:** `PyTorch`
-* **Model Library:** `segmentation_models_pytorch` (модификацияланған)
-* **Augmentation:** `Albumentations`
-* **Visualization:** `Matplotlib`, `Streamlit` (Веб-интерфейс)
+## Proposed Architecture
 
----
+### Encoder
 
-### 📈 5. Бағалау метрикалары (Evaluation Metrics)
-* **Intersection over Union (IoU) / Jaccard Index**
-* **Dice Coefficient (F1-score)**
-* **Loss Functions:** Binary Cross Entropy + Dice Loss (Combo Loss)
+* ResNet-34 (pretrained)
 
----
+### Bottleneck
 
-### 🚀 Қолдану (Installation & Run)
+* Atrous Spatial Pyramid Pooling (ASPP) module from DeepLabV3+
 
-Бұл жобаны өз компьютеріңізде іске қосу үшін келесі қадамдарды орындаңыз:
+### Decoder
 
-#### 1. Репозиторийді клондау
-Алдымен жобаны GitHub-тан көшіріп алыңыз:
+* U-Net style decoder for accurate spatial reconstruction
+
+This architecture combines feature extraction capabilities with multi-scale context aggregation for improved segmentation performance.
+
+## Technology Stack
+
+* Python
+* PyTorch
+* segmentation_models_pytorch
+* Albumentations
+* Matplotlib
+* Streamlit
+
+## Evaluation Metrics
+
+* Intersection over Union (IoU)
+* Dice Coefficient (F1 Score)
+* Binary Cross Entropy Loss
+* Dice Loss
+
+## Installation
+
+Clone the repository:
+
 ```bash
-git clone https://github.com/Erezhep/hybrid-unet-deeplab-segmentation.git
-cd hybrid-unet-deeplab-segmentation
+git clone https://github.com/Erezhep/satellite-image-segmentation.git
+cd satellite-image-segmentation
 ```
 
-#### 2. Виртуалды орта құру (ұсынылады)
-Кітапханалардың қайшылықтарын болдырмау үшін виртуалды орта құрған дұрыс:
+Create a virtual environment:
 
- ```bash
+```bash
 python -m venv venv
-# Windows үшін іске қосу:
-.\venv\Scripts\activate
-# Linux/Mac үшін іске қосу:
-source ./venv/bin/activate
- ```
+```
 
-#### 3. Қажетті кітапханаларды орнату
-Барлығын бір командамен орнатыңыз:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-#### 4. Модель салмақтарын жүктеу
-Модель файлының көлемі (669 Мб) үлкен болғандықтан, ол GitHub-қа жүктелмеген.
+## Model Weights
 
-  - [Google Drive](https://drive.google.com/file/d/1ufyNuwPhNP_eR8udJt_U8f1JkDhH05M8/view?usp=sharing) арқылы best_hybrid_model.pth файлын жүктеп алыңыз.
+The trained model weights are not included in the repository because of file size limitations.
 
-  - Жүктелген файлды жобаның негізгі папкасына (root directory) орналастырыңыз.
+Download:
 
-#### 5. Веб-қосымшаны іске қосу
-Streamlit интерфейсін ашу үшін терминалда мына команданы жазыңыз:
+Google Drive:
+https://drive.google.com/file/d/1ufyNuwPhNP_eR8udJt_U8f1JkDhH05M8/view
+
+Place the downloaded file in the project root directory.
+
+## Run Application
 
 ```bash
 streamlit run app.py
 ```
 
+## Future Improvements
 
-*Орындаған: Ережеп Бекарыс*
-*Астана Халықаралық Университеті (Astana International University)*
+* Larger and more diverse datasets
+* Transformer-based segmentation architectures
+* Model deployment as a web service
+* Performance optimization for real-time inference
+
+---
+
+### Academic Information
+
+Bachelor Thesis:
+
+**"Semantic Segmentation of Urban Areas in Satellite Imagery Using Deep Learning Models"**
+
+Astana International University
+
+Author: Bekarys Erezhep
